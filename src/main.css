@@ -143,11 +143,10 @@ dialog::backdrop { background:#050609bf; backdrop-filter:blur(7px) }
   .course-link:hover img { transform:scale(1.05) }
   .day-card:hover:not([aria-pressed=true]) { border-color:#879e5b; background:#232629 }
 }
-@media(min-width:791px) and (max-width:1190px), (max-width:420px) {
-  .sites-button span { display:none }
-  .sites-button { margin-right:-8px }
-}
 @media(max-width:1190px) {
+  .header-inner { column-gap:18px }
+  .sites-button { flex:none; font-size:14px; font-weight:600 }
+  .sites-button svg { display:none }
   .wrap { width:92% }
   .day-card { padding:16px 13px; min-height:124px }
   .week-grid { gap:10px }
@@ -190,7 +189,7 @@ dialog::backdrop { background:#050609bf; backdrop-filter:blur(7px) }
 @media(max-width:790px) {
   html { scroll-padding-bottom:calc(78px + env(safe-area-inset-bottom)) }
   .wrap { width:calc(100% - 40px) }
-  .header-inner { display:flex; justify-content:space-between; height:66px }
+  .header-inner { display:flex; justify-content:space-between; height:66px; column-gap:0 }
   nav { position:fixed; z-index:4; inset:auto 0 0; height:auto; border-top:1px solid #ffffff18; background:#141518f7; padding:0 6px env(safe-area-inset-bottom); gap:0; backdrop-filter:blur(20px) }
   nav a { flex:1; justify-content:center; min-height:68px; gap:5px; flex-direction:column; font-size:.76rem }
   nav a svg { display:block }
@@ -261,8 +260,14 @@ dialog::backdrop { background:#050609bf; backdrop-filter:blur(7px) }
   .modal-inner { padding:24px 20px }
   .modal-inner h2 { font-size:1.3rem }
 }
-@media(max-width:365px) {
+@media(max-width:420px) {
   .actions { gap:8px }
+}
+@media(max-width:365px) {
+  .brand span { font-size:22px }
+  .brand svg { width:28px }
+  .profile>button svg { display:none }
+  .profile>button { min-width:40px; justify-content:center }
   .actions .divider { display:none }
   .header-save { margin-right:0 }
   .week-caption { display:none }
