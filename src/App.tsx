@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Header, Home, nav } from './ui'
+import { Header, Home, nav, RelatedSites } from './ui'
 import { Courses, MeasureForm, Moves, Nutrition, Plan, Progress, Settings } from './Sections'
 import { MoveDetail, Player, WorkoutDetail } from './Workout'
 import {
@@ -15,7 +15,7 @@ import {
 import './sections.css'
 
 type Popup =
-  | { kind: 'settings' | 'measure' }
+  | { kind: 'settings' | 'measure' | 'sites' }
   | { kind: 'move'; move: Move }
   | { kind: 'details'; workout: Workout }
   | { kind: 'play'; workout: Workout; easy: boolean }
@@ -77,7 +77,12 @@ export default function App() {
   }
   return (
     <>
-      <Header data={data} page={page} settings={() => show({ kind: 'settings' })} />
+      <Header
+        data={data}
+        page={page}
+        settings={() => show({ kind: 'settings' })}
+        sites={() => show({ kind: 'sites' })}
+      />
       <main className="wrap">
         {failed && <p role="alert">浏览器存储不可用，刷新页面可能丢失记录。</p>}
         {page === 'home' && <Home key={today} data={data} day={day} start={start} {...grid} />}
@@ -97,6 +102,7 @@ export default function App() {
           <Courses key={page} personal={page === 'saved'} {...grid} />
         )}
       </main>
+      {popup?.kind === 'sites' && <RelatedSites close={close} />}
       {popup?.kind === 'settings' && <Settings data={data} close={close} save={change} />}
       {popup?.kind === 'measure' && (
         <MeasureForm measures={data.measures} close={close} save={(measures) => change({ measures })} />

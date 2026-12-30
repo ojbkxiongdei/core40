@@ -49,6 +49,13 @@ nav a svg { display:none }
 nav a[aria-current],.active,.header-save.active { color:var(--lime); font-weight:650 }
 nav a[aria-current]::after { content:''; position:absolute; bottom:0; left:50%; translate:-50% 0; width:28px; height:3px; border-radius:2px; background:var(--lime) }
 .actions { justify-self:end; gap:20px }
+.sites-button { display:flex; align-items:center; justify-content:center; gap:7px; color:#ddd; font-size:.92rem; white-space:nowrap; min-width:40px; min-height:44px }
+.sites-button:hover { color:var(--lime) }
+dialog.sites { width:min(460px,92vw) }
+.site-list { margin-top:22px; border:1px solid var(--line); border-radius:12px }
+.site-list a { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:15px; color:var(--lime); font-size:.95rem }
+.site-list a+a { border-top:1px solid var(--line) }
+.site-list a:hover { background:#ffffff0a; text-decoration:underline }
 .divider { width:1px; height:23px; background:var(--line) }
 .icon-button { position:relative; min-width:44px; height:44px; justify-content:center; border-radius:50%; color:#ddd }
 .header-save { margin-right:-8px }
@@ -135,6 +142,10 @@ dialog::backdrop { background:#050609bf; backdrop-filter:blur(7px) }
   .primary:hover { background:#ceff78; transform:translateY(-2px) }
   .course-link:hover img { transform:scale(1.05) }
   .day-card:hover:not([aria-pressed=true]) { border-color:#879e5b; background:#232629 }
+}
+@media(min-width:791px) and (max-width:1190px), (max-width:420px) {
+  .sites-button span { display:none }
+  .sites-button { margin-right:-8px }
 }
 @media(max-width:1190px) {
   .wrap { width:92% }
@@ -251,6 +262,9 @@ dialog::backdrop { background:#050609bf; backdrop-filter:blur(7px) }
   .modal-inner h2 { font-size:1.3rem }
 }
 @media(max-width:365px) {
+  .actions { gap:8px }
+  .actions .divider { display:none }
+  .header-save { margin-right:0 }
   .week-caption { display:none }
   .hero-content { padding:0 15px 20px }
   .meta { gap:8px }

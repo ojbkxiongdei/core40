@@ -15,7 +15,9 @@ import {
   Clock3,
   Coffee,
   Dumbbell,
+  ExternalLink,
   Flame,
+  LayoutGrid,
   House,
   Leaf,
   ListVideo,
@@ -62,7 +64,36 @@ export function Logo() {
   )
 }
 
-export function Header({ page, data, settings }: { page: string; data: UserData; settings: () => void }) {
+const relatedSites = [
+  ['健身训练（本站）', 'https://ojbkxiongdei.github.io/core40/#home'],
+  ['生活安全', 'https://ojbkxiongdei.github.io/safe-life/#top'],
+  ['小说创作台', 'https://ojbkxiongdei.github.io/moyu-writer/'],
+  ['AWS 与 SRE 实战教学与服务', 'https://ojbkxiongdei.github.io/cloudops-lab/'],
+  ['安全漏洞', 'https://ojbkxiongdei.github.io/vulnscope/'],
+]
+
+export function RelatedSites({ close }: { close: () => void }) {
+  return (
+    <Modal label="关联网站" close={close} className="sites">
+      <h2>关联网站</h2>
+      <div className="site-list">
+        {relatedSites.map(([label, url]) => (
+          <a key={url} href={url} target="_blank" rel="noopener noreferrer">
+            {label}
+            <ExternalLink size={17} aria-hidden="true" />
+          </a>
+        ))}
+      </div>
+    </Modal>
+  )
+}
+
+export function Header({ page, data, settings, sites }: {
+  page: string
+  data: UserData
+  settings: () => void
+  sites: () => void
+}) {
   const [open, setOpen] = useState(false)
   const menu = useRef<HTMLDivElement>(null)
   useEffect(() => {
@@ -95,6 +126,10 @@ export function Header({ page, data, settings }: { page: string; data: UserData;
           ))}
         </nav>
         <div className="actions">
+          <button className="sites-button" onClick={sites} aria-label="关联网站" title="关联网站" aria-haspopup="dialog">
+            <LayoutGrid size={20} />
+            <span>关联网站</span>
+          </button>
           <a
             className={'icon-button header-save' + (page === 'saved' ? ' active' : '')}
             href="#saved"
